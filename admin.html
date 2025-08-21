@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Secure Auth</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f8f9fa; margin:0; }
+    header { background:#000; color:#fff; padding:1rem; text-align:center; display:flex; justify-content:space-between; align-items:center; }
+    header h1 { margin:0; }
+    .container { max-width:960px; margin:2rem auto; background:#fff; padding:2rem; box-shadow:0 4px 6px rgba(0,0,0,0.1);}
+    h2 { margin-bottom:1rem; }
+    table { width:100%; border-collapse:collapse; margin-top:1rem; }
+    th, td { border:1px solid #ddd; padding:10px; text-align:left; }
+    th { background:#f0f0f0; }
+    .btn { padding:6px 12px; margin:2px; cursor:pointer; border:1px solid #000; border-radius:4px; font-size:0.9rem; }
+    .btn-primary { background:#000; color:#fff; }
+    .btn-outline { background:#fff; color:#000; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Dashboard</h1>
+    <a href="index.html" class="btn btn-outline">⬅ Back to User App</a>
+  </header>
+  <div class="container">
+    <h2>User Management</h2>
+    <button id="add-user-btn" class="btn btn-primary">Add User</button>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>Role</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="user-table-body"></tbody>
+    </table>
+  </div>
+
+  <script>
+    let users = JSON.parse(localStorage.getItem("demoUsers")) || [];
+    const tableBody = document.getElementById("user-table-body");
+    const addUserBtn = document.getElementById("add-user-btn");
+
+    function saveUsers() { localStorage.setItem("demoUsers", JSON.stringify(users)); }
+    function renderUsers() {
+      tableBody.innerHTML = "";
+      users.forEach((user, i) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${user.name}</td>
+          <td>${user.email}</td>
+          <td>${user.role}</td>
+          <td>
+            <button class="btn btn-outline" onclick="editUser(${i})">Edit</button>
+            <button class="btn btn-outline" onclick="deleteUser(${i})">Delete</button>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+    window.editUser = function(i) {
+      const name = prompt("Edit name:", users[i].name);
+      const role = prompt("Edit role (Admin/User):", users[i].role);
+      if (name && role) { users[i].name = name; users[i].role = role; saveUsers(); renderUsers(); }
+    };
+    window.deleteUser = function(i) {
+      if (confirm("Delete this user?")) { users.splice(i,1); saveUsers(); renderUsers(); }
+    };
+    addUserBtn.addEventListener("click", () => {
+      const name = prompt("Name:");
+      const email = prompt("Email:");
+      const password = prompt("Password:");
+      const role = prompt("Role (Admin/User):","User");
+      if (name && email && password && role) {
+        users.push({ name, email, password, role }); saveUsers(); renderUsers();
+      }
+    });
+    renderUsers();
+  </script>
+</body>
+</html>

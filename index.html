@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Authentication System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Classic Black and White Design */
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --primary: #1a73e8;
+            --success: #4CAF50;
+            --error: #f44336;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-900);
+            background-color: var(--gray-100);
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--gray-800);
+            text-decoration: none;
+            border-bottom: 1px solid var(--gray-400);
+            transition: border-color 0.2s ease;
+        }
+
+        a:hover {
+            border-bottom-color: var(--black);
+        }
+
+        /* Card Styles */
+        .card {
+            background-color: var(--white);
+            border: 1px solid var(--gray-300);
+            border-radius: 0;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--gray-300);
+        }
+
+        .card-header p {
+            color: var(--gray-600);
+            margin-bottom: 0;
+        }
+
+        .card-content {
+            padding: 2rem;
+        }
+
+        .card-footer {
+            padding: 1.5rem 2rem;
+            background-color: var(--gray-100);
+            border-top: 1px solid var(--gray-300);
+            text-align: center;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray-400);
+            background-color: var(--white);
+            color: var(--gray-800);
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--gray-700);
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-hint {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            font-style: italic;
+        }
+
+        .forgot-link {
+            display: block;
+            text-align: right;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            border-bottom: none;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gray-800);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--gray-400);
+            color: var(--gray-800);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gray-700);
+            background-color: var(--gray-100);
+        }
+
+        .btn-icon {
+            padding: 0.5rem;
+            background-color: var(--white);
+            border: 1px solid var(--gray-400);
+        }
+
+        .btn-icon:hover {
+            background-color: var(--gray-100);
+        }
+
+        .icon-right {
+            margin-left: 0.5rem;
+        }
+
+        /* Layout Styles */
+        .auth-section {
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Dashboard Styles */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .security-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .security-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .security-item svg {
+            margin-right: 1rem;
+        }
+
+        .icon-success {
+            color: var(--black);
+        }
+
+        /* Two-Factor Setup Styles */
+        .setup-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .setup-step {
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--gray-300);
+        }
+
+        .setup-step:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .qr-container {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border: 1px solid var(--gray-300);
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .secret-key {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .secret-key code {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-300);
+            font-family: monospace;
+            font-size: 1rem;
+        }
+
+        /* Challenge Questions Setup */
+        .question-setup {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--gray-300);
+        }
+
+        .question-setup:last-child {
+            margin-bottom: 1.5rem;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        /* Transaction Verification */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--gray-300);
+            margin-bottom: 2rem;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray-600);
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .tab.active {
+            color: var(--black);
+            border-bottom-color: var(--black);
+        }
+
+        .tab-content {
+            margin-bottom: 2rem;
+        }
+
+        .error-message {
+            display: flex;
+            align-items: center;
+            color: var(--gray-800);
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background-color: var(--gray-200);
+            border-left: 4px solid var(--gray-800);
+        }
+
+        .error-message svg {
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .success-message svg {
+            margin-bottom: 1.5rem;
+        }
+
+        .success-message h3 {
+            margin-bottom: 0.75rem;
+        }
+
+        .success-message p {
+            color: var(--gray-600);
+            margin-bottom: 2rem;
+        }
+
+        /* Biometric Styles */
+        .biometric-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-300);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .biometric-option:hover {
+            background-color: var(--gray-100);
+            border-color: var(--gray-500);
+        }
+
+        .biometric-icon {
+            font-size: 3rem;
+            color: var(--gray-700);
+        }
+
+        .biometric-text {
+            font-weight: 600;
+        }
+
+        .scanner-placeholder {
+            width: 180px;
+            height: 180px;
+            margin: 20px auto;
+            background: var(--gray-200);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scanner-placeholder::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 20px;
+            background: rgba(26, 115, 232, 0.3);
+            animation: scan 2s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(-100px) rotate(0deg); }
+            100% { transform: translateY(280px) rotate(0deg); }
+        }
+
+        .scanner-placeholder i {
+            font-size: 4rem;
+            color: var(--gray-600);
+            z-index: 2;
+        }
+
+        .scanner-message {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--gray-800);
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--gray-300);
+            border-radius: 4px;
+            margin: 25px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: var(--primary);
+            border-radius: 4px;
+            transition: width 0.5s;
+        }
+
+        .status-message {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+
+        .success {
+            background: rgba(76, 175, 80, 0.15);
+            color: var(--success);
+            display: block;
+        }
+
+        .error {
+            background: rgba(244, 67, 54, 0.15);
+            color: var(--error);
+            display: block;
+        }
+
+        /* Biometric Setup */
+        .biometric-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 576px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .card-header, .card-content, .card-footer {
+                padding: 1.25rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+                border-bottom: none;
+            }
+            
+            .tab {
+                border: 1px solid var(--gray-300);
+                margin-bottom: 0.5rem;
+                text-align: center;k
+            }
+            
+            .tab.active {
+                border: 2px solid var(--black);
+                border-bottom: 1px solid var(--black);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Dynamic 3-Factor Authentication System</h1>
+            <p>Enhanced security with biometric authentication and challenge questions</p>
+        </header>
+
+        <!-- Login Form -->
+        <div id="login-section" class="auth-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Login</h2>
+                    <p>Enter your credentials to access your account</p>
+                </div>
+                <div class="card-content">
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="name@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" required>
+                            <a href="#" class="forgot-link">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Continue</button>
+                    </form>
+
+                    <div class="divider">
+                        <span>Or use biometric authentication</span>
+                    </div>
+
+                    <div class="biometric-options">
+                        <div class="biometric-option" id="fingerprint-option">
+                            <i class="fas fa-fingerprint biometric-icon"></i>
+                            <span class="biometric-text">Fingerprint</span>
+                        </div>
+                        <div class="biometric-option" id="face-option">
+                            <i class="fas fa-user-circle biometric-icon"></i>
+                            <span class="biometric-text">Face ID</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <p>Don't have an account? <a href="#" id="register-link">Register</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Two-Factor Authentication -->
+        <div id="two-factor-section" class="auth-section hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Google authenticator</h2>
+                    <p>Enter the code from your authenticator app</p>
+                </div>
+                <div class="card-content">
+                    <form id="two-factor-form">
+                        <div class="form-group">
+                            <label for="verification-code">Verification Code</label>
+                            <input type="text" id="verification-code" placeholder="Enter 6-digit code" maxlength="6" pattern="[0-9]*" inputmode="numeric" required>
+                            <p class="form-hint">Hint : 123456</p>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Verify</button>
+                    </form>
+
+                    <div class="divider">
+                        <span>Or use biometric authentication</span>
+                    </div>
+
+                    <div class="biometric-options">
+                        <div class="biometric-option" id="fingerprint-option-2fa">
+                            <i class="fas fa-fingerprint biometric-icon"></i>
+                            <span class="biometric-text">Fingerprint</span>
+                        </div>
+                        <div class="biometric-option" id="face-option-2fa">
+                            <i class="fas fa-user-circle biometric-icon"></i>
+                            <span class="biometric-text">Face ID</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Challenge Questions -->
+        <div id="challenge-section" class="auth-section hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Security Verification</h2>
+                    <p>Answer your security question</p>
+                </div>
+                <div class="card-content">
+                    <form id="challenge-form">
+                        <div class="form-group">
+                            <label id="challenge-question">What was the name of your first pet?</label>
+                            <input type="text" id="challenge-answer" required>
+                            <p class="form-hint">Hint : "spot"</p>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Verify</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Form -->
+        <div id="register-section" class="auth-section hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Create an Account</h2>
+                    <p>Enter your information to create an account</p>
+                </div>
+                <div class="card-content">
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="register-name">Full Name</label>
+                            <input type="text" id="register-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" placeholder="name@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-password">Confirm Password</label>
+                            <input type="password" id="confirm-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Continue</button>
+                    </form>
+                </div>
+                <div class="card-footer">
+                    <p>Already have an account? <a href="#" id="login-link">Login</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2FA Setup -->
+        <div id="two-factor-setup-section" class="auth-section hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Set Up Two-Factor Authentication</h2>
+                    <p>Enhance your account security with 2FA</p>
+                </div>
+                <div class="card-content">
+                    <div class="setup-steps">
+                        <div class="setup-step">
+                            <h3>1. Scan QR Code</h3>
+                            <p>Scan this QR code with your authenticator app</p>
+                            <div class="qr-container">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=otpauth://totp/SecureApp:user@example.com?secret=JBSWY3DPEHPK3PXP&issuer=SecureApp" alt="QR Code">
+                            </div>
+                        </div>
+                        <div class="setup-step">
+                            <h3>2. Or Enter Secret Key</h3>
+                            <div class="secret-key">
+                                <code>JBSWY3DPEHPK3PXP</code>
+                                <button id="copy-secret" class="btn btn-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="setup-step">
+                            <h3>3. Verify Setup</h3>
+                            <form id="two-factor-setup-form">
+                                <div class="form-group">
+                                    <label for="setup-verification-code">Enter the 6-digit code from your app</label>
+                                    <input type="text" id="setup-verification-code" placeholder="6-digit code" maxlength="6" pattern="[0-9]*" inputmode="numeric" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Verify and Complete Setup</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Challenge Questions Setup -->
+        <div id="challenge-setup-section" class="auth-section hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Set Up Security Questions</h2>
+                    <p>Create security questions for account recovery</p>
+                </div>
+                <div class="card-content">
+                    <form id="challenge-setup-form">
+                        <div class="question-setup" id="question-setup-1">
+                            <div class="form-group">
+                                <label for="question-select-1">Question 1</label>
+                                <select id="question-select-1" required>
+                                    <option value="">Select a security question</option>
+                                    <option value="pet">What was the name of your first pet?</option>
+                                    <option value="city">In what city were you born?</option>
+                                    <option value="mother">What is your mother's maiden name?</option>
+                                    <option value="school">What high school did you attend?</option>
+                                    <option value="car">What was the make of your first car?</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="answer-1">Answer</label>
+                                <input type="text" id="answer-1" required>
+                            </div>
+                        </div>
+
+                        <div class="question-setup" id="question-setup-2">
+                            <div class="form-group">
+                                <label for="question-select-2">Question 2</label>
+                                <select id="question-select-2" required>
+                                    <option value="">Select a security question</option>
+                                    <option value="pet">What was the name of your first pet?</option>
+                                    <option value="city">In what city were you born?</option>
+                                    <option value="mother">What is your mother's maiden name?</option>
+                                    <option value="school">What high school did you attend?</option>
+                                    <option value="car">What was the make of your first car?</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="answer-2">Answer</label>
+                                <input type="text" id="answer-2" required>
+                            </div>
+                        </div>
+
+                        <div class="question-setup" id="question-setup-3">
+                            <div class="form-group">
+                                <label for="question-select-3">Question 3</label>
+                                <select id="question-select-3" required>
+                                    <option value="">Select a security question</option>
+                                    <option value="pet">What was the name of your first pet?</option>
+                                    <option value="city">In what city were you born?</option>
+                                    <option value="mother">What is your mother's maiden name?</option>
+                                    <option value="school">What high school did you attend?</option>
+                                    <option value="car">What was the make of your first car?</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="answer-3">Answer</label>
+                                <input type="text" id="answer-3" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Save Security Questions</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Biometric Setup Section -->
+        <div id="biometric-setup-section" class="auth-section hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Set Up Biometric Authentication</h2>
+                    <p>Add fingerprint or face recognition for secure login</p>
+                </div>
+                <div class="card-content">
+                    <div class="biometric-options">
+                        <div class="biometric-option" id="setup-fingerprint">
+                            <i class="fas fa-fingerprint biometric-icon"></i>
+                            <span class="biometric-text">Set Up Fingerprint</span>
+                        </div>
+                        <div class="biometric-option" id="setup-face">
+                            <i class="fas fa-user-circle biometric-icon"></i>
+                            <span class="biometric-text">Set Up Face ID</span>
+                        </div>
+                    </div>
+
+                    <div class="scanner hidden" id="scanner-section">
+                        <div class="scanner-placeholder">
+                            <i class="fas fa-fingerprint" id="scanner-icon"></i>
+                        </div>
+                        <div class="scanner-message" id="scanner-message">Place your finger on the scanner</div>
+                        <div class="progress-bar">
+                            <div class="progress" id="progress-bar"></div>
+                        </div>
+                        <div class="status-message" id="status-message"></div>
+                        <button class="btn btn-outline" id="cancel-btn" style="margin-top: 15px;">Cancel Setup</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard-section" class="auth-section hidden">
+            <div class="dashboard-header">
+                <h2>Dashboard</h2>
+                <button id="sign-out" class="btn btn-outline">Sign Out</button>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Account Overview</h3>
+                        <p>Your account is protected with multiple security layers</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="security-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-success"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            <span>Google Auth is enabled</span>
+                        </div>
+                        <div class="security-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-success"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            <span>Security challenge questions are set up</span>
+                        </div>
+                        <div class="security-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-success"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            <span>Transaction verification is enabled</span>
+                        </div>
+                        <div class="security-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-success"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            <span>Biometric authentication is enabled</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Secure Transaction</h3>
+                        <p>This transaction requires additional verification</p>
+                    </div>
+                    <div class="card-content" id="transaction-content">
+                        <div id="transaction-start">
+                            <p>To complete a sensitive transaction, you'll need to verify your identity.</p>
+                            <button id="start-transaction" class="btn btn-primary">
+                                Start Transaction
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-right"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </button>
+                        </div>
+
+                        <div id="transaction-verification" class="hidden">
+                            <div class="tabs">
+                                <button class="tab active" data-tab="2fa-tab">Google Auth</button>
+                                <button class="tab" data-tab="challenge-tab">Challenge Question</button>
+                                <button class="tab" data-tab="biometric-tab">Biometric</button>
+                            </div>
+                            
+                            <div id="2fa-tab" class="tab-content">
+                                <div class="form-group">
+                                    <label for="transaction-code">Enter Verification Code</label>
+                                    <input type="text" id="transaction-code" placeholder="6-digit code" maxlength="6" pattern="[0-9]*" inputmode="numeric">
+                                    <p class="form-hint">hint : 123456</p>
+                                </div>
+                            </div>
+                            
+                            <div id="challenge-tab" class="tab-content hidden">
+                                <div class="form-group">
+                                    <label id="transaction-question">What was the name of your first pet?</label>
+                                    <input type="text" id="transaction-answer">
+                                    <p class="form-hint">hint : "spot"</p>
+                                </div>
+                            </div>
+                            
+                            <div id="biometric-tab" class="tab-content hidden">
+                                <div class="scanner-placeholder" style="margin: 0 auto 25px;">
+                                    <i class="fas fa-fingerprint" id="transaction-scanner-icon"></i>
+                                </div>
+                                <div class="scanner-message">Place your finger on the scanner</div>
+                                <div class="progress-bar">
+                                    <div class="progress" id="transaction-progress-bar"></div>
+                                </div>
+                                <div class="status-message" id="transaction-status-message"></div>
+                            </div>
+                            
+                            <div class="error-message hidden" id="verification-error">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                <span>Invalid verification. Please try again.</span>
+                            </div>
+                            
+                            <button id="verify-transaction" class="btn btn-primary">Verify and Continue</button>
+                        </div>
+
+                        <div id="transaction-success" class="hidden">
+                            <div class="success-message">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-success"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                <h3>Transaction Completed</h3>
+                                <p>Your transaction has been successfully verified and processed.</p>
+                                <button id="new-transaction" class="btn btn-outline">Start Another Transaction</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- User Data Handling ---
+    let users = JSON.parse(localStorage.getItem("demoUsers")) || [
+        { name: "Admin", email: "admin@example.com", password: "admin123", role: "Admin" }
+    ];
+    function saveUsers() { localStorage.setItem("demoUsers", JSON.stringify(users)); }
+
+    document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const sections = {
+                login: document.getElementById('login-section'),
+                register: document.getElementById('register-section'),
+                twoFactor: document.getElementById('two-factor-section'),
+                challenge: document.getElementById('challenge-section'),
+                twoFactorSetup: document.getElementById('two-factor-setup-section'),
+                challengeSetup: document.getElementById('challenge-setup-section'),
+                biometricSetup: document.getElementById('biometric-setup-section'),
+                dashboard: document.getElementById('dashboard-section')
+            };
+
+            // Biometric elements
+            const fingerprintOption = document.getElementById('fingerprint-option');
+            const faceOption = document.getElementById('face-option');
+            const fingerprintOption2fa = document.getElementById('fingerprint-option-2fa');
+            const faceOption2fa = document.getElementById('face-option-2fa');
+            const setupFingerprint = document.getElementById('setup-fingerprint');
+            const setupFace = document.getElementById('setup-face');
+            const scannerSection = document.getElementById('scanner-section');
+            const scannerIcon = document.getElementById('scanner-icon');
+            const scannerMessage = document.getElementById('scanner-message');
+            const progressBar = document.getElementById('progress-bar');
+            const statusMessage = document.getElementById('status-message');
+            const cancelBtn = document.getElementById('cancel-btn');
+            const transactionProgressBar = document.getElementById('transaction-progress-bar');
+            const transactionStatusMessage = document.getElementById('transaction-status-message');
+
+            // Navigation links
+            document.getElementById('register-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                showSection('register');
+            });
+
+            document.getElementById('login-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                showSection('login');
+            });
+
+            document.getElementById('sign-out').addEventListener('click', function() {
+                showSection('login');
+            });
+
+            // Form submissions
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const user = users.find(u => u.email === email && u.password === password);
+                if (!user) { alert("Invalid credentials"); return; }
+                if (user.role === "Admin") { window.location.href = "admin.html"; }
+                else { showSection('twoFactor'); }
+            });
+
+            document.getElementById('two-factor-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const code = document.getElementById('verification-code').value;
+                
+                if (code === '123456') {
+                    showSection('challenge');
+                } else {
+                    alert('Invalid verification code. Please try again.');
+                }
+            });
+
+            document.getElementById('challenge-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const answer = document.getElementById('challenge-answer').value.toLowerCase();
+                
+                if (answer === 'spot') {
+                    showSection('dashboard');
+                } else {
+                    alert('Incorrect answer. Please try again.');
+                }
+            });
+
+            document.getElementById('register-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('register-name').value;
+                const email = document.getElementById('register-email').value;
+                const password = document.getElementById('register-password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+                if (password !== confirmPassword) { alert("Passwords do not match"); return; }
+                if (users.find(u => u.email === email)) { alert("Email already registered"); return; }
+                users.push({ name, email, password, role: "User" });
+                saveUsers();
+                alert("Account created! You can now login.");
+                showSection('login');
+            });
+
+            document.getElementById('two-factor-setup-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const code = document.getElementById('setup-verification-code').value;
+                
+                if (code.length === 6 && /^\d+$/.test(code)) {
+                    showSection('biometricSetup');
+                } else {
+                    alert('Please enter a valid 6-digit code.');
+                }
+            });
+
+            document.getElementById('challenge-setup-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const question1 = document.getElementById('question-select-1').value;
+                const question2 = document.getElementById('question-select-2').value;
+                const question3 = document.getElementById('question-select-3').value;
+                
+                if (!question1 || !question2 || !question3) {
+                    alert('Please select all three security questions.');
+                    return;
+                }
+                
+                if (question1 === question2 || question1 === question3 || question2 === question3) {
+                    alert('Please select different questions for each security question.');
+                    return;
+                }
+                
+                const answer1 = document.getElementById('answer-1').value.trim();
+                const answer2 = document.getElementById('answer-2').value.trim();
+                const answer3 = document.getElementById('answer-3').value.trim();
+                
+                if (!answer1 || !answer2 || !answer3) {
+                    alert('Please provide answers for all security questions.');
+                    return;
+                }
+                
+                showSection('dashboard');
+            });
+
+            // Copy secret key
+            document.getElementById('copy-secret').addEventListener('click', function() {
+                const secretText = 'JBSWY3DPEHPK3PXP';
+                navigator.clipboard.writeText(secretText).then(function() {
+                    alert('Secret key copied to clipboard!');
+                });
+            });
+
+            // Transaction verification
+            document.getElementById('start-transaction').addEventListener('click', function() {
+                document.getElementById('transaction-start').classList.add('hidden');
+                document.getElementById('transaction-verification').classList.remove('hidden');
+                document.getElementById('transaction-success').classList.add('hidden');
+            });
+
+            document.getElementById('verify-transaction').addEventListener('click', function() {
+                const activeTab = document.querySelector('.tab.active').dataset.tab;
+                let isValid = false;
+                
+                if (activeTab === '2fa-tab') {
+                    const code = document.getElementById('transaction-code').value;
+                    isValid = code === '123456';
+                } else if (activeTab === 'challenge-tab') {
+                    const answer = document.getElementById('transaction-answer').value.toLowerCase();
+                    isValid = answer === 'spot';
+                } else if (activeTab === 'biometric-tab') {
+                    // Biometric tab is handled separately
+                    return;
+                }
+                
+                if (isValid) {
+                    document.getElementById('transaction-verification').classList.add('hidden');
+                    document.getElementById('transaction-success').classList.remove('hidden');
+                    document.getElementById('verification-error').classList.add('hidden');
+                } else {
+                    document.getElementById('verification-error').classList.remove('hidden');
+                }
+            });
+
+            document.getElementById('new-transaction').addEventListener('click', function() {
+                document.getElementById('transaction-start').classList.remove('hidden');
+                document.getElementById('transaction-verification').classList.add('hidden');
+                document.getElementById('transaction-success').classList.add('hidden');
+                
+                document.getElementById('transaction-code').value = '';
+                document.getElementById('transaction-answer').value = '';
+            });
+
+            // Tab switching
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.add('hidden');
+                    });
+                    
+                    document.getElementById(this.dataset.tab).classList.remove('hidden');
+                });
+            });
+
+            // Biometric Authentication
+            fingerprintOption.addEventListener('click', () => startBiometricAuth('fingerprint', 'login'));
+            faceOption.addEventListener('click', () => startBiometricAuth('face', 'login'));
+            fingerprintOption2fa.addEventListener('click', () => startBiometricAuth('fingerprint', '2fa'));
+            faceOption2fa.addEventListener('click', () => startBiometricAuth('face', '2fa'));
+            setupFingerprint.addEventListener('click', () => setupBiometric('fingerprint'));
+            setupFace.addEventListener('click', () => setupBiometric('face'));
+            cancelBtn.addEventListener('click', cancelBiometricProcess);
+
+            // Biometric functions
+            function startBiometricAuth(method, context) {
+                scannerSection.classList.remove('hidden');
+                scannerMessage.textContent = method === 'fingerprint' 
+                    ? 'Place your finger on the scanner' 
+                    : 'Look directly at the camera';
+                
+                scannerIcon.className = method === 'fingerprint' 
+                    ? 'fas fa-fingerprint' 
+                    : 'fas fa-user-circle';
+                
+                simulateBiometricProcess(() => {
+                    if (context === 'login') {
+                        showSection('dashboard');
+                    } else if (context === '2fa') {
+                        showSection('challenge');
+                    }
+                });
+            }
+
+            function setupBiometric(method) {
+                scannerSection.classList.remove('hidden');
+                scannerMessage.textContent = method === 'fingerprint' 
+                    ? 'Setting up fingerprint. Place finger on scanner...' 
+                    : 'Setting up facial recognition. Look at the camera...';
+                
+                scannerIcon.className = method === 'fingerprint' 
+                    ? 'fas fa-fingerprint' 
+                    : 'fas fa-user-circle';
+                
+                simulateSetupProcess(() => {
+                    statusMessage.textContent = `${method === 'fingerprint' ? 'Fingerprint' : 'Facial recognition'} setup complete!`;
+                    statusMessage.className = 'status-message success';
+                });
+            }
+
+            function simulateBiometricProcess(callback) {
+                progressBar.style.width = '0%';
+                statusMessage.textContent = '';
+                statusMessage.className = 'status-message';
+                
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += 5;
+                    progressBar.style.width = `${progress}%`;
+                    
+                    if (progress >= 100) {
+                        clearInterval(interval);
+                        callback();
+                    }
+                }, 150);
+            }
+
+            function simulateSetupProcess(callback) {
+                progressBar.style.width = '0%';
+                statusMessage.textContent = '';
+                statusMessage.className = 'status-message';
+                
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += 2;
+                    progressBar.style.width = `${progress}%`;
+                    
+                    if (progress === 25) {
+                        scannerMessage.textContent = 'First scan complete. Lift and place finger again...';
+                    }
+                    
+                    if (progress === 50) {
+                        scannerMessage.textContent = 'Processing biometric data...';
+                    }
+                    
+                    if (progress === 75) {
+                        scannerMessage.textContent = 'Creating secure template...';
+                    }
+                    
+                    if (progress >= 100) {
+                        clearInterval(interval);
+                        callback();
+                    }
+                }, 100);
+            }
+
+            function cancelBiometricProcess() {
+                scannerSection.classList.add('hidden');
+                progressBar.style.width = '0%';
+                scannerMessage.textContent = 'Place your finger on the scanner';
+            }
+
+            // Helper function to show a specific section
+            function showSection(sectionId) {
+                Object.values(sections).forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                sections[sectionId].classList.remove('hidden');
+                
+                if (sectionId === 'login' || sectionId === 'register') {
+                    document.querySelectorAll('form').forEach(form => form.reset());
+                }
+            }
+        });
+    </script>
+</body>
+</html>
